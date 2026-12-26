@@ -1,0 +1,18 @@
+{"trace": "f4f028e6", "turn": 1, "event": "model", "stop_reason": "tool_use", "tokens": 100, "latency_s": 0.0}
+{"trace": "f4f028e6", "turn": 1, "event": "tool", "tool": "read_log", "is_error": false, "size": 83}
+{"trace": "f4f028e6", "turn": 2, "event": "model", "stop_reason": "tool_use", "tokens": 100, "latency_s": 0.0}
+{"trace": "f4f028e6", "turn": 2, "event": "tool", "tool": "read_file", "is_error": false, "size": 54}
+{"trace": "f4f028e6", "turn": 3, "event": "model", "stop_reason": "tool_use", "tokens": 100, "latency_s": 0.0}
+{"trace": "f4f028e6", "turn": 3, "event": "tool", "tool": "write_file", "is_error": false, "size": 18}
+{"trace": "f4f028e6", "turn": 4, "event": "model", "stop_reason": "tool_use", "tokens": 100, "latency_s": 0.0}
+{"trace": "f4f028e6", "turn": 4, "event": "tool", "tool": "run_tests", "is_error": false, "size": 8}
+{"trace": "f4f028e6", "turn": 5, "event": "model", "stop_reason": "end_turn", "tokens": 50, "latency_s": 0.0}
+{"trace": "f4f028e6", "turn": 5, "event": "gate", "ok": true, "why": "total(500000, 10) = 450000.0, cần 450000"}
+{"trace": "f4f028e6", "turn": 5, "event": "stop", "status": "done", "tokens": 450}
+{"trace": "46e287b9", "turn": 1, "event": "model", "stop_reason": "tool_use", "tokens": 100, "latency_s": 0.0}
+{"trace": "46e287b9", "turn": 1, "event": "tool", "tool": "read_log", "is_error": false, "size": 83}
+{"trace": "46e287b9", "turn": 2, "event": "model", "stop_reason": "tool_use", "tokens": 100, "latency_s": 0.0}
+{"trace": "46e287b9", "turn": 2, "event": "tool", "tool": "read_log", "is_error": false, "size": 83}
+{"trace": "46e287b9", "turn": 3, "event": "model", "stop_reason": "tool_use", "tokens": 100, "latency_s": 0.0}
+{"trace": "46e287b9", "turn": 3, "event": "loop_detected", "tool": "read_log"}
+{"trace": "46e287b9", "turn": 3, "event": "stop", "status": "no_progress", "tokens": 300}
