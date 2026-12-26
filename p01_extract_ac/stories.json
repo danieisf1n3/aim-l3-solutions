@@ -1,0 +1,8 @@
+[
+  {"id": "US-101", "text": "Là khách hàng, tôi muốn đăng nhập bằng email và mật khẩu. Nhập sai mật khẩu 5 lần liên tiếp thì tài khoản bị khoá 15 phút. Đăng nhập thành công thì chuyển về trang chủ."},
+  {"id": "US-102", "text": "Là khách hàng, tôi muốn áp mã giảm giá ở trang thanh toán. Mỗi đơn chỉ dùng được một mã. Mã hết hạn thì hiện thông báo \"Mã đã hết hạn\" và tổng tiền giữ nguyên."},
+  {"id": "US-103", "text": "Là nhân viên kho, tôi muốn xuất danh sách đơn ra file CSV. File có cột mã đơn, ngày tạo, trạng thái. Danh sách rỗng thì nút Xuất bị vô hiệu hoá."},
+  {"id": "US-104", "text": "Là khách hàng, tôi muốn trang tìm kiếm chạy nhanh và dễ dùng hơn."},
+  {"id": "US-105", "text": "Là khách hàng, tôi muốn huỷ đơn khi đơn chưa giao cho vận chuyển. Huỷ xong thì tiền được hoàn về phương thức thanh toán ban đầu. Đơn đã giao cho vận chuyển thì không hiện nút Huỷ."},
+  {"id": "US-106", "text": "Là quản trị viên, tôi muốn đặt lại mật khẩu cho nhân viên. Link đặt lại dùng được một lần. Thời hạn của link sẽ chốt sau."}
+]

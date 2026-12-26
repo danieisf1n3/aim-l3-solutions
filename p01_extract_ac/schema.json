@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["story_id", "status", "criteria", "open_questions"],
+  "properties": {
+    "story_id": {"type": "string"},
+    "status": {"enum": ["ok", "cannot_extract"]},
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "given", "when", "then", "priority", "source_quote"],
+        "properties": {
+          "id": {"type": "string"},
+          "given": {"type": "string"},
+          "when": {"type": "string"},
+          "then": {"type": "string"},
+          "priority": {"enum": ["high", "medium", "unknown"]},
+          "source_quote": {"type": "string"}
+        }
+      }
+    },
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  }
+}

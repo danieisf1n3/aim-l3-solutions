@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "R1": "Nhập sai mật khẩu 5 lần liên tiếp thì tài khoản bị khoá 15 phút."
+  },
+  "cases": [
+    {
+      "id": "TC-001",
+      "requirement": "R1",
+      "title": "Sai mật khẩu lần thứ 4 thì chưa bị khoá",
+      "type": "boundary",
+      "precondition": "Tài khoản an@example.com đang hoạt động, chưa nhập sai lần nào",
+      "steps": [
+        {"action": "Nhập sai mật khẩu 4 lần liên tiếp", "expected": "Mỗi lần đều báo sai mật khẩu"},
+        {"action": "Nhập đúng mật khẩu", "expected": "Vào được trang chủ"}
+      ]
+    },
+    {
+      "id": "TC-002",
+      "requirement": "R1",
+      "title": "Sai mật khẩu lần thứ 5 thì bị khoá",
+      "type": "boundary",
+      "precondition": "Tài khoản an@example.com đang hoạt động, chưa nhập sai lần nào",
+      "steps": [
+        {"action": "Nhập sai mật khẩu 5 lần liên tiếp", "expected": "Lần thứ 5 báo tài khoản bị khoá"},
+        {"action": "Nhập đúng mật khẩu ngay sau đó", "expected": "Vẫn bị từ chối vì đang khoá"}
+      ]
+    }
+  ],
+  "open_questions": ["Thông báo khi bị khoá ghi chính xác câu gì?"]
+}

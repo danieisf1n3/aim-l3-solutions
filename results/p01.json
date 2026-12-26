@@ -1,0 +1,257 @@
+[
+  {
+    "story": {
+      "id": "US-101",
+      "text": "Là khách hàng, tôi muốn đăng nhập bằng email và mật khẩu. Nhập sai mật khẩu 5 lần liên tiếp thì tài khoản bị khoá 15 phút. Đăng nhập thành công thì chuyển về trang chủ."
+    },
+    "ok": true,
+    "output": {
+      "story_id": "US-101",
+      "status": "ok",
+      "criteria": [
+        {
+          "id": "AC-1",
+          "given": "Khách hàng có tài khoản và tài khoản không bị khoá",
+          "when": "Khách hàng đăng nhập bằng email và mật khẩu đúng",
+          "then": "Đăng nhập thành công",
+          "priority": "high",
+          "source_quote": "Là khách hàng, tôi muốn đăng nhập bằng email và mật khẩu."
+        },
+        {
+          "id": "AC-2",
+          "given": "Khách hàng có tài khoản và tài khoản không bị khoá",
+          "when": "Khách hàng nhập sai mật khẩu 5 lần liên tiếp",
+          "then": "Tài khoản bị khoá 15 phút",
+          "priority": "high",
+          "source_quote": "Nhập sai mật khẩu 5 lần liên tiếp thì tài khoản bị khoá 15 phút."
+        },
+        {
+          "id": "AC-3",
+          "given": "Khách hàng đang ở bước đăng nhập",
+          "when": "Khách hàng đăng nhập thành công",
+          "then": "Hệ thống chuyển về trang chủ",
+          "priority": "medium",
+          "source_quote": "Đăng nhập thành công thì chuyển về trang chủ."
+        }
+      ],
+      "open_questions": [
+        "Trong 15 phút bị khoá, nhập đúng mật khẩu thì hệ thống phản hồi thế nào (từ chối, thông báo gì)?",
+        "Hết 15 phút thì tài khoản có tự mở khoá không, và bộ đếm số lần sai có về 0 không?",
+        "15 phút tính từ lần sai thứ 5 hay được tính lại nếu tiếp tục thử trong lúc đang khoá?",
+        "'5 lần liên tiếp' có giới hạn khoảng thời gian không? Một lần đăng nhập thành công có đặt lại bộ đếm không?",
+        "Khi nhập sai mật khẩu (lần 1–4) và khi tài khoản bị khoá, hệ thống hiển thị thông báo gì?",
+        "Nhập email không tồn tại hoặc sai định dạng, hoặc bỏ trống trường, thì xử lý thế nào?"
+      ]
+    },
+    "rounds": 1,
+    "errors": []
+  },
+  {
+    "story": {
+      "id": "US-102",
+      "text": "Là khách hàng, tôi muốn áp mã giảm giá ở trang thanh toán. Mỗi đơn chỉ dùng được một mã. Mã hết hạn thì hiện thông báo \"Mã đã hết hạn\" và tổng tiền giữ nguyên."
+    },
+    "ok": true,
+    "output": {
+      "story_id": "US-102",
+      "status": "ok",
+      "criteria": [
+        {
+          "id": "AC-1",
+          "given": "Khách hàng đang ở trang thanh toán và có một mã giảm giá",
+          "when": "Khách hàng áp mã giảm giá",
+          "then": "Mã giảm giá được áp dụng cho đơn hàng",
+          "priority": "high",
+          "source_quote": "Là khách hàng, tôi muốn áp mã giảm giá ở trang thanh toán."
+        },
+        {
+          "id": "AC-2",
+          "given": "Đơn hàng đã áp một mã giảm giá",
+          "when": "Khách hàng áp thêm mã thứ hai",
+          "then": "Đơn hàng không dùng đồng thời hai mã; chỉ một mã có hiệu lực",
+          "priority": "high",
+          "source_quote": "Mỗi đơn chỉ dùng được một mã."
+        },
+        {
+          "id": "AC-3",
+          "given": "Khách hàng đang ở trang thanh toán và có một mã giảm giá đã hết hạn",
+          "when": "Khách hàng áp mã hết hạn",
+          "then": "Hiện thông báo \"Mã đã hết hạn\"",
+          "priority": "medium",
+          "source_quote": "Mã hết hạn thì hiện thông báo \"Mã đã hết hạn\" và tổng tiền giữ nguyên."
+        },
+        {
+          "id": "AC-4",
+          "given": "Khách hàng đang ở trang thanh toán và có một mã giảm giá đã hết hạn",
+          "when": "Khách hàng áp mã hết hạn",
+          "then": "Tổng tiền của đơn hàng giữ nguyên",
+          "priority": "high",
+          "source_quote": "Mã hết hạn thì hiện thông báo \"Mã đã hết hạn\" và tổng tiền giữ nguyên."
+        }
+      ],
+      "open_questions": [
+        "Mã hợp lệ làm giảm tổng tiền như thế nào (theo phần trăm hay số tiền cố định, tính trên tiền hàng hay cả phí vận chuyển, có mức trần không)? AC-1 chưa có kỳ vọng về số tiền.",
+        "Khi đơn đã có mã mà khách áp thêm mã khác thì mã mới thay mã cũ hay bị từ chối? Có thông báo gì không?",
+        "Khách có được gỡ mã đã áp không?",
+        "Mã không tồn tại hoặc nhập sai thì hiển thị thông báo gì?",
+        "Ngoài hết hạn, mã có điều kiện nào khác không (giá trị đơn tối thiểu, số lượt dùng, đối tượng khách, sản phẩm áp dụng)?",
+        "Mã hết hạn được xác định theo thời điểm và múi giờ nào? Nếu mã hết hạn sau khi đã áp nhưng trước khi đặt hàng thì xử lý ra sao?"
+      ]
+    },
+    "rounds": 1,
+    "errors": []
+  },
+  {
+    "story": {
+      "id": "US-103",
+      "text": "Là nhân viên kho, tôi muốn xuất danh sách đơn ra file CSV. File có cột mã đơn, ngày tạo, trạng thái. Danh sách rỗng thì nút Xuất bị vô hiệu hoá."
+    },
+    "ok": true,
+    "output": {
+      "story_id": "US-103",
+      "status": "ok",
+      "criteria": [
+        {
+          "id": "AC-1",
+          "given": "Nhân viên kho đang ở danh sách đơn có ít nhất một đơn",
+          "when": "Xuất danh sách đơn",
+          "then": "Hệ thống xuất danh sách đơn ra file CSV",
+          "priority": "medium",
+          "source_quote": "Là nhân viên kho, tôi muốn xuất danh sách đơn ra file CSV."
+        },
+        {
+          "id": "AC-2",
+          "given": "Nhân viên kho đã xuất danh sách đơn ra file CSV",
+          "when": "Mở file CSV",
+          "then": "File có cột mã đơn, ngày tạo, trạng thái",
+          "priority": "medium",
+          "source_quote": "File có cột mã đơn, ngày tạo, trạng thái."
+        },
+        {
+          "id": "AC-3",
+          "given": "Danh sách đơn rỗng",
+          "when": "Nhân viên kho xem nút Xuất",
+          "then": "Nút Xuất bị vô hiệu hoá",
+          "priority": "medium",
+          "source_quote": "Danh sách rỗng thì nút Xuất bị vô hiệu hoá."
+        }
+      ],
+      "open_questions": [
+        "File CSV chỉ gồm 3 cột mã đơn, ngày tạo, trạng thái hay có thể có thêm cột khác? Thứ tự cột và tên tiêu đề cột là gì?",
+        "Ngày tạo hiển thị theo định dạng và múi giờ nào?",
+        "Trạng thái được ghi bằng giá trị nào (tên hiển thị hay mã nội bộ)?",
+        "Khi danh sách đang được lọc hoặc phân trang, file xuất gồm toàn bộ đơn hay chỉ các đơn đang lọc/đang hiển thị?",
+        "File CSV dùng encoding và ký tự phân cách nào, và tên file đặt theo quy tắc nào?",
+        "Có giới hạn số đơn mỗi lần xuất không?",
+        "Khi xuất file bị lỗi thì hệ thống xử lý thế nào?",
+        "Vai trò nào ngoài nhân viên kho được hoặc không được xuất file?"
+      ]
+    },
+    "rounds": 1,
+    "errors": []
+  },
+  {
+    "story": {
+      "id": "US-104",
+      "text": "Là khách hàng, tôi muốn trang tìm kiếm chạy nhanh và dễ dùng hơn."
+    },
+    "ok": true,
+    "output": {
+      "story_id": "US-104",
+      "status": "cannot_extract",
+      "criteria": [],
+      "open_questions": [
+        "\"Chạy nhanh\" được đo bằng chỉ số nào (ví dụ thời gian tải trang hay thời gian trả kết quả) và ngưỡng đạt là bao nhiêu?",
+        "Ngưỡng tốc độ đó áp dụng trong điều kiện nào (thiết bị, mạng, lượng dữ liệu, số người dùng đồng thời)?",
+        "Hiện tại trang tìm kiếm chậm ở thao tác nào và đang mất bao lâu?",
+        "\"Dễ dùng hơn\" cụ thể là thay đổi hành vi nào trên trang tìm kiếm (ví dụ gợi ý, bộ lọc, sắp xếp, xử lý khi không có kết quả)?",
+        "Khách hàng đang gặp khó khăn gì khi dùng trang tìm kiếm, và kết quả nào được coi là đã cải thiện?"
+      ]
+    },
+    "rounds": 1,
+    "errors": []
+  },
+  {
+    "story": {
+      "id": "US-105",
+      "text": "Là khách hàng, tôi muốn huỷ đơn khi đơn chưa giao cho vận chuyển. Huỷ xong thì tiền được hoàn về phương thức thanh toán ban đầu. Đơn đã giao cho vận chuyển thì không hiện nút Huỷ."
+    },
+    "ok": true,
+    "output": {
+      "story_id": "US-105",
+      "status": "ok",
+      "criteria": [
+        {
+          "id": "AC-1",
+          "given": "Khách hàng có đơn chưa giao cho vận chuyển",
+          "when": "Khách hàng huỷ đơn",
+          "then": "Đơn được huỷ",
+          "priority": "medium",
+          "source_quote": "Là khách hàng, tôi muốn huỷ đơn khi đơn chưa giao cho vận chuyển."
+        },
+        {
+          "id": "AC-2",
+          "given": "Khách hàng có đơn chưa giao cho vận chuyển và đã thanh toán bằng một phương thức thanh toán",
+          "when": "Khách hàng huỷ đơn thành công",
+          "then": "Tiền được hoàn về phương thức thanh toán ban đầu",
+          "priority": "high",
+          "source_quote": "Huỷ xong thì tiền được hoàn về phương thức thanh toán ban đầu."
+        },
+        {
+          "id": "AC-3",
+          "given": "Khách hàng có đơn đã giao cho vận chuyển",
+          "when": "Khách hàng xem đơn",
+          "then": "Không hiện nút Huỷ",
+          "priority": "medium",
+          "source_quote": "Đơn đã giao cho vận chuyển thì không hiện nút Huỷ."
+        }
+      ],
+      "open_questions": [
+        "Trạng thái nào của đơn được tính là \"đã giao cho vận chuyển\"?",
+        "Số tiền hoàn là bao nhiêu: toàn bộ, hay có trừ phí (vận chuyển, huỷ đơn)? Mã giảm giá hoặc điểm thưởng đã dùng xử lý thế nào?",
+        "Tiền phải được hoàn trong thời hạn bao lâu sau khi huỷ?",
+        "Đơn chưa thanh toán (ví dụ COD) khi huỷ thì xử lý thế nào?",
+        "Nếu hoàn tiền thất bại hoặc phương thức thanh toán ban đầu không còn dùng được (thẻ hết hạn, khoá) thì xử lý thế nào?",
+        "Sau khi huỷ, đơn chuyển sang trạng thái gì và khách hàng có nhận thông báo không?",
+        "Khi huỷ có cần bước xác nhận hoặc chọn lý do không?",
+        "Nếu đơn được giao cho vận chuyển trong lúc khách đang mở màn hình và bấm Huỷ thì hệ thống phản hồi thế nào?",
+        "Nút Huỷ xuất hiện ở màn hình nào (danh sách đơn, chi tiết đơn) và trên nền tảng nào?"
+      ]
+    },
+    "rounds": 1,
+    "errors": []
+  },
+  {
+    "story": {
+      "id": "US-106",
+      "text": "Là quản trị viên, tôi muốn đặt lại mật khẩu cho nhân viên. Link đặt lại dùng được một lần. Thời hạn của link sẽ chốt sau."
+    },
+    "ok": true,
+    "output": {
+      "story_id": "US-106",
+      "status": "ok",
+      "criteria": [
+        {
+          "id": "AC-1",
+          "given": "Đã có link đặt lại mật khẩu cho một nhân viên và link đó đã được dùng một lần",
+          "when": "Link đó được dùng lại",
+          "then": "Link không còn dùng được để đặt lại mật khẩu",
+          "priority": "high",
+          "source_quote": "Link đặt lại dùng được một lần."
+        }
+      ],
+      "open_questions": [
+        "Thời hạn của link đặt lại là bao lâu, tính từ thời điểm nào? Story ghi \"Thời hạn của link sẽ chốt sau.\" nên chưa viết được tiêu chí hết hạn.",
+        "Quản trị viên đặt lại mật khẩu bằng cách nào: tạo link rồi hệ thống gửi cho nhân viên (qua kênh nào), hay quản trị viên tự lấy link và chuyển đi?",
+        "Ai là người mở link và nhập mật khẩu mới: nhân viên hay quản trị viên?",
+        "Thế nào là \"đã dùng\": chỉ cần mở link, hay phải đổi mật khẩu thành công?",
+        "Khi mở link đã dùng, hệ thống hiển thị thông báo gì?",
+        "Khi tạo link mới cho cùng một nhân viên, link cũ chưa dùng có bị vô hiệu không?",
+        "Mật khẩu mới phải theo quy tắc nào?",
+        "Sau khi đặt lại, mật khẩu cũ và các phiên đang đăng nhập của nhân viên được xử lý thế nào?"
+      ]
+    },
+    "rounds": 1,
+    "errors": []
+  }
+]

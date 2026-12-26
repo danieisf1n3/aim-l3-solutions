@@ -1,0 +1,22 @@
+[
+  {"id": 1, "label": "ui", "report": "Chế độ tối: chữ xám trên nền đen ở trang hồ sơ, gần như không đọc được."},
+  {"id": 2, "label": "ui", "report": "Icon giỏ hàng lệch xuống dưới 8px so với thanh menu trên Firefox."},
+  {"id": 3, "label": "ui", "report": "Popup xác nhận tràn ra ngoài màn hình 360px, vẫn cuộn và bấm được nút Đồng ý."},
+  {"id": 4, "label": "functional", "report": "Bấm Quên mật khẩu, hệ thống báo đã gửi email nhưng không có email nào được gửi."},
+  {"id": 5, "label": "functional", "report": "Lọc đơn theo trạng thái Đã giao vẫn ra cả đơn Đang xử lý."},
+  {"id": 6, "label": "functional", "report": "Áp mã giảm 10% cho đơn 500.000đ, tổng tiền hiển thị và bị trừ thật là 490.000đ."},
+  {"id": 7, "label": "functional", "report": "Nút Lưu ở trang cài đặt không phản hồi, console báo TypeError."},
+  {"id": 8, "label": "performance", "report": "Trang báo cáo tháng mất 45 giây mới hiện, số liệu đúng."},
+  {"id": 9, "label": "performance", "report": "Mở app 10 phút thì RAM tăng từ 200MB lên 1,8GB, thao tác vẫn đúng."},
+  {"id": 10, "label": "performance", "report": "API tìm kiếm p95 là 4,2 giây khi có 50 người dùng cùng lúc, SLA là 1 giây."},
+  {"id": 11, "label": "security", "report": "Response của /api/me trả về cả trường password_hash."},
+  {"id": 12, "label": "security", "report": "Đăng xuất rồi bấm Back vẫn xem và sửa được thông tin tài khoản."},
+  {"id": 13, "label": "security", "report": "Tài khoản nhân viên thường gọi được API xoá người dùng của admin."},
+  {"id": 14, "label": "security", "report": "Nhập thẻ script vào ô bình luận thì mã chạy trên máy người xem khác, giao diện cũng bị vỡ."},
+  {"id": 15, "label": "data", "report": "Sau khi nâng cấp, 120 đơn tháng 11 biến mất khỏi database."},
+  {"id": 16, "label": "data", "report": "Tồn kho trong DB là 5 nhưng tổng các phiếu nhập trừ xuất là 12."},
+  {"id": 17, "label": "data", "report": "Import file khách hàng, tên có dấu bị lưu thành ký tự lạ trong database."},
+  {"id": 18, "label": "need_info", "report": "Trang này sao kỳ quá, mọi người xem lại nhé."},
+  {"id": 19, "label": "need_info", "report": "Hôm qua khách phàn nàn về app, chưa rõ chỗ nào."},
+  {"id": 20, "label": "need_info", "report": "Lỗi giống lần trước."}
+]

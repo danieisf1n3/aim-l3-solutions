@@ -1,0 +1,23 @@
+<instructions>
+Trích mọi acceptance criteria có trong story thành JSON theo output_format.
+1. Mỗi tiêu chí chỉ chứa một hành vi kiểm được, vì mỗi tiêu chí sẽ thành một test case riêng.
+2. Viết theo given / when / then, vì tester đọc ba phần này để dựng dữ liệu, thao tác và kỳ vọng.
+3. Chép nguyên văn câu làm căn cứ vào source_quote, vì người review cần đối chiếu nhanh với story.
+4. Chỉ dùng thông tin có trong story. Thiếu thông tin thì ghi câu hỏi vào open_questions, vì một con số tự đoán sẽ thành test sai.
+5. Story không có tiêu chí nào kiểm được thì trả status "cannot_extract", criteria rỗng, và nêu điều còn thiếu trong open_questions.
+</instructions>
+
+<context>
+Người đọc: tester trong team, dùng kết quả ngay trong sprint.
+priority: "high" khi hỏng thì mất tiền, mất dữ liệu hoặc không đăng nhập được; "medium" cho các hành vi còn lại; "unknown" khi story không đủ căn cứ.
+</context>
+
+<story id="{{ story_id }}">
+{{ story }}
+</story>
+
+<output_format>
+JSON gồm: story_id, status ("ok" | "cannot_extract"), criteria[] {id: "AC-1", given, when, then, priority, source_quote}, open_questions[].
+</output_format>
+
+Trích acceptance criteria từ story ở trên.

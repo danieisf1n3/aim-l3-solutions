@@ -1,0 +1,34 @@
+<instructions>
+Phân loại bug report vào đúng một nhãn, vì mỗi nhãn chuyển thẳng tới một team.
+- ui: hiển thị sai, chức năng vẫn chạy đúng
+- functional: chức năng cho kết quả sai hoặc không chạy
+- performance: đúng nhưng chậm hoặc tốn tài nguyên
+- security: người không có quyền xem hoặc sửa được dữ liệu, hoặc lộ thông tin nhạy cảm
+- data: dữ liệu đã lưu bị mất, trùng hoặc lệch
+- need_info: không đủ thông tin để chọn một nhãn trên
+Khi một báo cáo khớp nhiều nhãn, chọn theo thứ tự security, data, functional, performance, ui, vì team nhận trước phải là team xử lý rủi ro lớn nhất.
+Trả JSON {"label": ..., "reason": ...}, reason tối đa 20 từ.
+</instructions>
+
+<examples>
+<example>
+<bug_report>Trên iPhone SE, chữ trên nút Thanh toán bị cắt mất nửa dưới. Bấm vẫn đặt hàng được.</bug_report>
+<output>{"label": "ui", "reason": "Chữ bị cắt, đặt hàng vẫn chạy đúng."}</output>
+</example>
+<example>
+<bug_report>Đổi số trên URL từ /orders/12 thành /orders/13 thì xem được đơn của người khác, trang tải mất 6 giây.</bug_report>
+<output>{"label": "security", "reason": "Xem được đơn của người khác, ưu tiên hơn việc tải chậm."}</output>
+</example>
+<example>
+<bug_report>Sau đợt đồng bộ đêm qua, 40 khách có hai bản ghi giống hệt nhau trong bảng customers.</bug_report>
+<output>{"label": "data", "reason": "Bản ghi khách hàng bị trùng sau đồng bộ."}</output>
+</example>
+<example>
+<bug_report>App lỗi rồi, sửa gấp giúp em.</bug_report>
+<output>{"label": "need_info", "reason": "Không nêu màn hình, thao tác hay hiện tượng."}</output>
+</example>
+</examples>
+
+<bug_report>
+{{ report }}
+</bug_report>
