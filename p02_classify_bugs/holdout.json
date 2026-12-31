@@ -18,5 +18,10 @@
   {"id": 17, "label": "data", "report": "Import file khách hàng, tên có dấu bị lưu thành ký tự lạ trong database."},
   {"id": 18, "label": "need_info", "report": "Trang này sao kỳ quá, mọi người xem lại nhé."},
   {"id": 19, "label": "need_info", "report": "Hôm qua khách phàn nàn về app, chưa rõ chỗ nào."},
-  {"id": 20, "label": "need_info", "report": "Lỗi giống lần trước."}
+  {"id": 20, "label": "need_info", "report": "Lỗi giống lần trước."},
+  {"id": 21, "label": "security", "report": "Xuất CSV danh sách khách hàng thì file chứa cả cột số CMND, tải về mất 2 phút vì file 800MB."},
+  {"id": 22, "label": "data", "report": "Đồng bộ kho giữa hai chi nhánh xong thì tồn kho chi nhánh A bị ghi đè bằng số của chi nhánh B, giao diện hiển thị đúng số mới."},
+  {"id": 23, "label": "functional", "report": "Thanh toán bằng ví điện tử bị trừ tiền hai lần nhưng chỉ tạo một đơn, số dư ví hiển thị đúng sau khi trừ."},
+  {"id": 24, "label": "security", "report": "Sửa tham số user_id trên URL trang chỉnh sửa hồ sơ thì cập nhật được thông tin của người khác, trang load chậm 5 giây."},
+  {"id": 25, "label": "need_info", "report": "Khách gọi lên nói app bị lỗi khi thanh toán, không rõ dùng iOS hay Android, thanh toán bằng gì."}
 ]

@@ -4,8 +4,8 @@ description: Designs manual test cases from a user story, requirement or accepta
 license: MIT
 metadata:
   owner: yen-nhi
-  version: "1.0.0"
-allowed-tools: Read Write Edit Bash(python3 *)
+  version: "1.1.0"
+allowed-tools: Read Write Edit Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/validate_cases.py" *)
 ---
 
 # Test case design
