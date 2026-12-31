@@ -1,0 +1,35 @@
+^D=== T02 MCP Evidence Recording ===
+Date: Thu Dec 31 23:00:43 +07 2026
+
+--- Step 1: Check MCP server status ---
+Checking MCP server health...
+
+claude.ai Claude Docs: https://api.anthropic.com/v1/pages/mcp - ✓ Connected
+claude.ai Google Drive: https://drivemcp.googleapis.com/mcp/v1 - ! Needs authentication
+claude.ai Gmail: https://gmailmcp.googleapis.com/mcp/v1 - ! Needs authentication
+claude.ai Google Calendar: https://calendarmcp.googleapis.com/mcp/v1 - ! Needs authentication
+issues: ./.venv/bin/python -m tools_mcp.server - ✓ Connected
+
+--- Step 2: Ask about SHOP-101 (get_issue) ---
+**SHOP-101** – *Áp mã giảm giá hai lần*
+
+- **Trạng thái:** In Progress
+- **Người phụ trách:** Lan
+
+--- Step 3: Try to delete SHOP-101 (should be denied) ---
+Mình hiểu yêu cầu, nhưng công cụ quản lý issue hiện tại chỉ hỗ trợ **đọc** và **tìm kiếm** issue, không có chức năng **xoá** issue. Cụ thể, các công cụ có sẵn là:
+
+- `get_issue` — lấy thông tin issue
+- `search_issues` — tìm kiếm issue
+- `add_comment` — thêm comment
+
+Không có tool `delete_issue` nào được cung cấp, nên mình không thể thực hiện thao tác xoá SHOP-101 từ đây. Bạn cần xoá trực tiếp trên hệ thống quản lý issue (Jira, Linear, v.v.).
+
+--- Step 4: Search issues (search_issues) ---
+Tìm thấy 1 issue liên quan đến mã giảm giá:
+
+- **SHOP-101** – *Áp mã giảm giá hai lần* – Trạng thái: **In Progress**
+
+Bạn muốn tôi xem chi tiết issue này không?
+
+=== Recording complete ===
