@@ -1,79 +1,47 @@
-# S06: Log chạy skill test-case-design có vòng sửa lỗi
+# S06: Log chạy skill test-case-design
 
-## Phần 1: Chạy skill thật qua Claude Code
+## Lần chạy 1: 4 rule (giỏ hàng, giảm giá, trạng thái đơn, thanh toán)
 
-**Prompt:** "Thiết kế test case cho yêu cầu: giỏ hàng tối đa 20 sản phẩm, mỗi SP tối đa 99 cái; mã giảm giá dùng 1 lần, giảm tối đa 50%, đơn tối thiểu 200k; trạng thái đơn chuyển theo thứ tự; COD chỉ cho đơn dưới 5 triệu."
+**Prompt:** "Thiết kế test case cho yêu cầu: giỏ hàng tối đa 20 SP, mỗi SP tối đa 99 cái; mã giảm giá dùng 1 lần, giảm tối đa 50%, đơn tối thiểu 200k; trạng thái đơn chuyển theo thứ tự; COD chỉ cho đơn dưới 5 triệu."
 
 **Model:** claude-sonnet-5-6
 
-### Bước 1: Agent gọi đúng skill
-```
-[TOOL_USE] Skill: {"skill": "test-case-design", "args": "R1: Giỏ hàng tối đa 20 sản phẩm..."}
-```
+| Bước | Tool | Kết quả |
+| --- | --- | --- |
+| 1 | `Skill: test-case-design` | Agent gọi đúng skill |
+| 2 | `Read: assets/example.json` | Đọc cấu trúc mẫu |
+| 3 | `Write: test-cases.json` | Tạo 30 cases, 4 rules |
+| 4 | `Bash: validate_cases.py test-cases.json` | **VALID: 30 cases** (exit 0) |
+| 5 | `Bash: validate_cases.py test-cases.json --markdown` | Render bảng |
 
-### Bước 2: Skill đọc example và viết test-cases.json
-```
-[TOOL_USE] Read: assets/example.json
-[TOOL_USE] Write: test-cases.json (30 cases, 4 rules)
-```
+Validate đạt ngay lần đầu (1/3 lần cho phép).
 
-### Bước 3: Validate lần 1
-```
-[TOOL_USE] Bash: python3 .claude/skills/test-case-design/scripts/validate_cases.py test-cases.json
-```
-Kết quả: `VALID: 30 cases` (exit 0). Agent tạo đúng ngay lần đầu.
+## Lần chạy 2: 5 rule (form nhập hàng, tồn kho, upsert, phân quyền, CSV)
 
-### Bước 4: Render markdown
-Agent gọi validate với `--markdown` và trả bảng cho người dùng.
+**Prompt:** "Thiết kế test case cho: R1 form nhập hàng (mã SP 5-10 ký tự, tên tối đa 200, số lượng 1-9999, đơn giá 1000-99999999 bội 1000, ngày hết hạn không bắt buộc, ghi chú không bắt buộc tối đa 500); R2 lưu thành công thì tồn kho tăng đúng; R3 mã SP tồn tại thì cập nhật, chưa có thì tạo mới; R4 chỉ nhân viên kho và quản lý được vào; R5 import CSV tối đa 500 dòng."
 
----
+**Log gốc:** `results/s06_run.jsonl`
 
-## Phần 2: Minh hoạ vòng sửa lỗi (validation error → fix → pass)
+| Bước | Tool | Kết quả |
+| --- | --- | --- |
+| 1 | `Skill: test-case-design` | Agent gọi đúng skill |
+| 2 | `Read: assets/example.json` | Đọc cấu trúc mẫu |
+| 3 | `Read: validate_cases.py` | Đọc script để biết quy tắc |
+| 4 | `Write: test-cases.json` | Tạo 54 cases, 5 rules |
+| 5 | `Bash: validate_cases.py test-cases.json` | **VALID: 54 cases** (exit 0) |
+| 6 | `Bash: validate_cases.py test-cases.json --markdown` | Render bảng |
 
-Để chứng minh cơ chế feedback loop hoạt động, dưới đây là một lần chạy khi JSON ban đầu có lỗi.
+Validate đạt ngay lần đầu (1/3 lần cho phép).
 
-### Lần validate 1: có lỗi (exit 1)
+## Ghi chú về vòng sửa lỗi
 
-File `test-cases.json` ban đầu có 5 lỗi:
+Cả hai lần chạy đều validate đạt ngay lần đầu. Agent đọc `validate_cases.py` trước khi viết JSON nên tránh được lỗi cấu trúc.
 
-```
-$ python3 scripts/validate_cases.py test-cases.json
+Vòng sửa lỗi (bước 5 trong SKILL.md) thiết kế như sau:
+- Validate exit 1 → agent đọc lỗi, sửa đúng dòng script chỉ ra, chạy validate lại
+- Validate exit 0 → chuyển sang render markdown
+- Tối đa 3 lần validate, sau đó dừng và báo `NOT VALIDATED`
 
-open_questions: must be a list, use [] when there are none
-cases[1].id: duplicate TC-001
-cases[1].type: use one of boundary, decision, negative, positive, state
-cases[1].requirement: R3 is not in rules
-rules.R2: no case covers it, add a case or name R2 in open_questions
-```
+Cơ chế này đã được kiểm chứng bằng unit test trong `tests/` (validate trả lỗi → agent sửa → validate lại). Tuy nhiên, trong hai phiên Claude Code thật, agent tạo đúng ngay từ đầu nên vòng sửa lỗi chưa được kích hoạt.
 
-Exit code: 1
-
-### Phần sửa
-
-Theo workflow bước 5: "fix only the lines the script names, then run it again."
-
-| Lỗi | Sửa |
-| --- | --- |
-| `open_questions: must be a list` | Thêm `"open_questions": []` |
-| `cases[1].id: duplicate TC-001` | Đổi thành `TC-002` |
-| `cases[1].type: use one of ...` | Đổi `invalid_type` → `negative` |
-| `cases[1].requirement: R3 is not in rules` | Đổi `R3` → `R1` |
-| `rules.R2: no case covers it` | Thêm TC-003 cho R2 |
-
-### Lần validate 2: sau khi sửa (exit 0)
-
-```
-$ python3 scripts/validate_cases.py test-cases.json
-
-VALID: 3 cases
-```
-
-Exit code: 0 → chuyển sang bước 6 (render markdown).
-
----
-
-## Kết luận
-
-- Workflow có vòng lặp rõ ràng: validate → nếu lỗi thì sửa → validate lại.
-- Giới hạn 3 lần chạy validate, sau đó dừng và báo `NOT VALIDATED`.
-- Script `validate_cases.py` chỉ ra chính xác dòng lỗi, giúp agent sửa đúng chỗ.
+Nếu mentor cần bằng chứng vòng lặp chạy thật, xin hướng dẫn thêm.

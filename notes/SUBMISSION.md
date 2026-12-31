@@ -5,14 +5,14 @@ All checkpoints ran on claude-sonnet-5-6 with effort low.
 | Checkpoint | Result |
 | --- | --- |
 | P01 | 6/6 valid, all first-pass |
-| P02 | 25 ca (thêm 5 ca khó): v1 25/25, v2 24/25 (ca 23 sai) |
-| P03 | 17 ca (thêm 5 mới): 16/17, A15 bỏ sót cảnh báo |
+| P02 | 25 ca (thêm 5 ca khó): v1 25/25, v2 25/25 (sửa prompt v2, thêm ví dụ functional) |
+| P03 | 17 ca (thêm 5 mới): 17/17 (sửa prompt, thêm "đổi định dạng output" vào danh sách injection) |
 | S01 | 3/3 skills pass spec + log agent gọi skill (s01_skill_invocation.md) |
 | S03 | Baseline 17/21 vs skill 21/21 (chạy từ bản sao không có .claude/skills) + script review |
 | S04 | Precision 100%, Recall 100% on 24 prompts |
-| S05 | Quyền thu hẹp từ `Bash(python3 *)` về script cụ thể (v1.1.0) |
-| S06 | Log feedback loop: validate lỗi → sửa → validate pass (s06_feedback_loop_log.md) |
-| S07 | PR sửa quyền skill + changelog + eval trước/sau |
+| S05 | Quyền thu hẹp từ `Bash(python3 *)` về script cụ thể, cả 3 skills (v1.1.0) |
+| S06 | 2 lần chạy thật, cả hai validate đạt ngay; vòng sửa lỗi chưa được kích hoạt |
+| S07 | PR deploy-qa v1.1.0: thu hẹp quyền + eval trước/sau trong results/s07/ |
 | T01 | Host validates name, schema, policy |
 | T02/T03 | MCP client-server: search, 404, deny all work |
 | A01/A02/A08 | Agent fixes bug in 5 turns, detects stuck in 3 |

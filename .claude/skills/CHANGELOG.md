@@ -22,6 +22,9 @@ Tăng số cuối khi sửa câu chữ, số giữa khi đổi description hoặ
 
 ## deploy-qa
 
+### 1.1.0
+- Thu hẹp `allowed-tools` từ `Bash(python3 *deploy.py * --dry-run)` về `Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/deploy.py" * --dry-run)`, chỉ cho chạy đúng script trong thư mục skill.
+
 ### 1.0.0
 - Bản đầu, chỉ cho phép qa và staging.
 
