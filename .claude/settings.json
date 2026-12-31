@@ -1,7 +1,7 @@
 {
   "permissions": {
     "allow": ["Read", "Glob", "Grep", "mcp__issues__get_issue", "mcp__issues__search_issues"],
-    "ask": ["Write", "Edit", "Bash(git push *)"],
+    "ask": ["Write", "Edit", "Bash(git push *)", "mcp__issues__add_comment"],
     "deny": ["mcp__issues__delete_issue", "Read(./.env)"]
   },
   "hooks": {

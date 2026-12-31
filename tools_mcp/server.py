@@ -35,13 +35,32 @@ def search_issues(query: str, limit: int = 5) -> CallToolResult:
     return reply(issues.search_issues(query, max(1, min(limit, 20))))
 
 
-@server.tool(annotations=ToolAnnotations(destructive_hint=True))
-def delete_issue(issue_key: str) -> CallToolResult:
-    """Xoá một issue. Cần quyền write."""
+def can_write(tool, issue_key):
+    """Kiểm scope và ghi audit. Log chỉ có tên tool và mã issue, không ghi nội dung hay token."""
     allowed = os.environ.get("AIM_ISSUES_SCOPE", "read") == "write"
-    print(json.dumps({"audit": "delete_issue", "issue": issue_key, "allowed": allowed}), file=sys.stderr)
-    if not allowed:
-        return reply("Từ chối: kết nối này chỉ có quyền read. Đừng gọi lại, hãy báo người dùng.", True)
+    print(json.dumps({"audit": tool, "issue": issue_key, "allowed": allowed}), file=sys.stderr)
+    return allowed
+
+
+DENIED = "Từ chối: kết nối này chỉ có quyền read. Đừng gọi lại, hãy báo người dùng."
+
+
+@server.tool(annotations=ToolAnnotations(idempotent_hint=True))
+def add_comment(issue_key: str, body: str, idempotency_key: str) -> CallToolResult:
+    """Thêm một bình luận vào issue. Cần quyền write. Thử lại thì giữ nguyên idempotency_key."""
+    if not can_write("add_comment", issue_key):
+        return reply(DENIED, True)
+    try:
+        return reply(issues.add_comment(issue_key, body, idempotency_key))
+    except LookupError as err:
+        return reply(str(err.args[0]), True)
+
+
+@server.tool(annotations=ToolAnnotations(destructive_hint=True, idempotent_hint=True))
+def delete_issue(issue_key: str) -> CallToolResult:
+    """Xoá một issue. Cần quyền write. Mã issue là khoá chống trùng: xoá lại lần hai không đổi gì thêm."""
+    if not can_write("delete_issue", issue_key):
+        return reply(DENIED, True)
     issues.ISSUES.pop(issue_key, None)
     return reply(f"Đã xoá {issue_key}")
 

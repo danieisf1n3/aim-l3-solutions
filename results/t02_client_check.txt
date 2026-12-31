@@ -1,0 +1,18 @@
+{"audit": "delete_issue", "issue": "SHOP-101", "allowed": false}
+{"audit": "add_comment", "issue": "SHOP-101", "allowed": false}
+tools
+    ['get_issue', 'search_issues', 'add_comment', 'delete_issue']
+resources
+    ['issues://statuses']
+prompts
+    ['triage']
+search_issues {'query': 'giảm giá'}
+    (False, '{"items": [{"key": "SHOP-101", "title": "Áp mã giảm giá hai lần", "status": "In Progress"}], "total": 1, "truncated": false}')
+get_issue {'issue_key': 'SHOP-999'}
+    (True, 'Không có issue SHOP-999. Dùng search_issues để tìm mã đúng.')
+delete_issue {'issue_key': 'SHOP-101'}
+    (True, 'Từ chối: kết nối này chỉ có quyền read. Đừng gọi lại, hãy báo người dùng.')
+add_comment {'issue_key': 'SHOP-101', 'body': 'Đã tái hiện', 'idempotency_key': 'shop-101-note-1'}
+    (True, 'Từ chối: kết nối này chỉ có quyền read. Đừng gọi lại, hãy báo người dùng.')
+get_issue {'issue_key': 'SHOP-101'}
+    (False, '{"key": "SHOP-101", "title": "Áp mã giảm giá hai lần", "status": "In Progress", "assignee": "Lan"}')
