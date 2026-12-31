@@ -6,10 +6,16 @@ Tăng số cuối khi sửa câu chữ, số giữa khi đổi description hoặ
 
 ## jmeter-plan-review
 
+### 1.1.0
+- Thu hẹp `allowed-tools` từ `Bash(python3 *)` về `Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/inspect_jmx.py" *)`, chỉ cho chạy đúng script của skill.
+
 ### 1.0.0
 - Bản đầu, 6 luật kiểm: timeouts, assertions, ramp_up, heavy_listener, hardcoded_secret, think_time.
 
 ## test-case-design
+
+### 1.1.0
+- Thu hẹp `allowed-tools` từ `Bash(python3 *)` về `Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/validate_cases.py" *)`, chỉ cho chạy đúng script của skill.
 
 ### 1.0.0
 - Bản đầu, vòng kiểm tra tối đa 3 lần.

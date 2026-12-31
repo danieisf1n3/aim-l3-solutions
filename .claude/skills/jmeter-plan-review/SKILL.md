@@ -4,8 +4,8 @@ description: Reviews Apache JMeter test plans (.jmx files) and reports load-mode
 license: MIT
 metadata:
   owner: yen-nhi
-  version: "1.0.0"
-allowed-tools: Read Bash(python3 *)
+  version: "1.1.0"
+allowed-tools: Read Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/inspect_jmx.py" *)
 ---
 
 # JMeter plan review

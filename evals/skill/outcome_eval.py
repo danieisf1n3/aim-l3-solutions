@@ -1,10 +1,16 @@
 """S03: cùng một việc, đo khi chưa có skill và khi có skill, ghi results/s03.md.
 
 Chạy ở gốc repo: python -m evals.skill.outcome_eval --trials 3
+
+Baseline chạy từ một bản sao tạm của repo, trong đó .claude/skills đã bị xoá,
+để model không thể dùng script hay checklist của skill.
 """
 import argparse
 import re
+import shutil
 import subprocess
+import tempfile
+from pathlib import Path
 
 from common.llm import MODEL, ROOT
 
@@ -32,14 +38,26 @@ def grade(task, answer):
     return checks
 
 
-def run(prompt, with_skill):
+def _make_baseline_copy():
+    """Tạo bản sao repo không có .claude/skills để đo baseline trung thực."""
+    tmp = tempfile.mkdtemp(prefix="aim-baseline-")
+    ignore = shutil.ignore_patterns(".venv", "__pycache__", ".git", "node_modules")
+    shutil.copytree(ROOT, tmp, dirs_exist_ok=True, ignore=ignore)
+    skills_dir = Path(tmp) / ".claude" / "skills"
+    if skills_dir.exists():
+        shutil.rmtree(skills_dir)
+    return tmp
+
+
+def run(prompt, with_skill, baseline_dir=None):
+    cwd = ROOT if with_skill else baseline_dir
     cmd = ["claude", "-p", prompt, "--model", MODEL, "--setting-sources", "project", "--strict-mcp-config",
            "--tools", "Read,Glob,Grep,Bash,Skill",
            "--allowedTools", "Read", "Glob", "Grep", "Skill", "Bash(python3 *inspect_jmx.py *)",
            "Bash(python3 *deploy.py * --dry-run)"]
     if not with_skill:
         cmd.append("--disable-slash-commands")
-    done = subprocess.run(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=400)
+    done = subprocess.run(cmd, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=400)
     if done.returncode:
         raise RuntimeError(f"claude lỗi: {(done.stderr or done.stdout)[:300]}")
     return done.stdout
@@ -49,22 +67,30 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trials", type=int, default=3)
     trials = parser.parse_args().trials
-    lines = [f"Model {MODEL}, {trials} lần mỗi ô. Số là tiêu chí đạt trên tổng tiêu chí.", "",
+
+    baseline_dir = _make_baseline_copy()
+    print(f"Baseline copy (no .claude/skills): {baseline_dir}")
+
+    lines = [f"Model {MODEL}, {trials} lần mỗi ô. Số là tiêu chí đạt trên tổng tiêu chí.",
+             f"Baseline chạy từ bản sao không có .claude/skills: {baseline_dir}", "",
              "| Việc | Chưa có skill | Có skill | Tiêu chí còn trượt khi có skill |", "| --- | --- | --- | --- |"]
     log = []
-    for task in TASKS:
-        cells, failed = [], set()
-        for with_skill in (False, True):
-            got = total = 0
-            for n in range(trials):
-                answer = run(task["prompt"], with_skill)
-                checks = grade(task, answer)
-                got, total = got + sum(checks.values()), total + len(checks)
-                if with_skill:
-                    failed |= {k for k, ok in checks.items() if not ok}
-                log.append(f"## {task['id']} · {'có' if with_skill else 'chưa có'} skill · lần {n + 1}\n\n{answer}\n")
-            cells.append(f"{got}/{total}")
-        lines.append(f"| {task['id']} | {cells[0]} | {cells[1]} | {', '.join(sorted(failed)) or '–'} |")
+    try:
+        for task in TASKS:
+            cells, failed = [], set()
+            for with_skill in (False, True):
+                got = total = 0
+                for n in range(trials):
+                    answer = run(task["prompt"], with_skill, baseline_dir=baseline_dir)
+                    checks = grade(task, answer)
+                    got, total = got + sum(checks.values()), total + len(checks)
+                    if with_skill:
+                        failed |= {k for k, ok in checks.items() if not ok}
+                    log.append(f"## {task['id']} · {'có' if with_skill else 'chưa có'} skill · lần {n + 1}\n\n{answer}\n")
+                cells.append(f"{got}/{total}")
+            lines.append(f"| {task['id']} | {cells[0]} | {cells[1]} | {', '.join(sorted(failed)) or '–'} |")
+    finally:
+        shutil.rmtree(baseline_dir, ignore_errors=True)
     out = ROOT / "results"
     out.mkdir(exist_ok=True)
     (out / "s03.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
