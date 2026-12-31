@@ -1,0 +1,15 @@
+GỌI  {"id": "t1", "name": "get_issue", "input": {"issue_key": "SHOP-101"}}
+TRẢ  {"type": "tool_result", "tool_use_id": "t1", "content": "{\"key\": \"SHOP-101\", \"title\": \"Áp mã giảm giá hai lần\", \"status\": \"In Progress\", \"assignee\": \"Lan\"}", "is_error": false}
+GỌI  {"id": "t2", "name": "get_issue", "input": {"issue_key": "101"}}
+TRẢ  {"type": "tool_result", "tool_use_id": "t2", "content": "Tham số sai. issue_key: '101' does not match '^SHOP-[0-9]+$'", "is_error": true}
+GỌI  {"id": "t3", "name": "get_issue", "input": {"issue_key": "SHOP-999"}}
+TRẢ  {"type": "tool_result", "tool_use_id": "t3", "content": "Không có issue SHOP-999. Dùng search_issues để tìm mã đúng.", "is_error": true}
+GỌI  {"id": "t4", "name": "delete_issue", "input": {"issue_key": "SHOP-101"}}
+TRẢ  {"type": "tool_result", "tool_use_id": "t4", "content": "Bị từ chối: delete_issue không được phép ở kết nối chỉ đọc. Đừng gọi lại.", "is_error": true}
+GỌI (người dùng từ chối)  {"id": "t5", "name": "add_comment", "input": {"issue_key": "SHOP-101", "body": "Đã tái hiện được lỗi", "idempotency_key": "shop-101-note-1"}}
+TRẢ  {"type": "tool_result", "tool_use_id": "t5", "content": "Người dùng không duyệt lượt gọi này.", "is_error": true}
+GỌI (người dùng duyệt)  {"id": "t6", "name": "add_comment", "input": {"issue_key": "SHOP-101", "body": "Đã tái hiện được lỗi", "idempotency_key": "shop-101-note-1"}}
+TRẢ  {"type": "tool_result", "tool_use_id": "t6", "content": "{\"key\": \"SHOP-101\", \"body\": \"Đã tái hiện được lỗi\", \"comment_id\": \"c-shop-101-note-1\"}", "is_error": false}
+GỌI (gọi lại cùng key, không ghi trùng)  {"id": "t7", "name": "add_comment", "input": {"issue_key": "SHOP-101", "body": "Đã tái hiện được lỗi", "idempotency_key": "shop-101-note-1"}}
+TRẢ  {"type": "tool_result", "tool_use_id": "t7", "content": "{\"key\": \"SHOP-101\", \"body\": \"Đã tái hiện được lỗi\", \"comment_id\": \"c-shop-101-note-1\"}", "is_error": false}
+Số bình luận đã ghi: 1

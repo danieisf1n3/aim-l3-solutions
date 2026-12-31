@@ -17,3 +17,16 @@ def search_issues(query, limit=5):
     hits = [{"key": k, "title": v["title"], "status": v["status"]} for k, v in ISSUES.items()
             if all(w in f"{k} {v['title']} {v['status']}".lower() for w in words)]
     return {"items": hits[:limit], "total": len(hits), "truncated": len(hits) > limit}
+
+
+COMMENTS = {}  # {idempotency_key: bình luận đã ghi}
+
+
+def add_comment(issue_key, body, idempotency_key):
+    """Gọi lại với cùng idempotency_key trả kết quả cũ, không ghi lần hai."""
+    get_issue(issue_key)
+    wanted = {"key": issue_key, "body": body}
+    saved = COMMENTS.setdefault(idempotency_key, wanted)
+    if saved != wanted:
+        raise LookupError(f"idempotency_key {idempotency_key} đã dùng cho nội dung khác. Tạo key mới.")
+    return {**saved, "comment_id": f"c-{idempotency_key}"}

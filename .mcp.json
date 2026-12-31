@@ -1,9 +1,12 @@
 {
   "mcpServers": {
     "issues": {
-      "command": "python3",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/.venv/bin/python",
       "args": ["-m", "tools_mcp.server"],
-      "env": {"AIM_ISSUES_SCOPE": "read"}
+      "env": {
+        "AIM_ISSUES_SCOPE": "read",
+        "PYTHONPATH": "${CLAUDE_PROJECT_DIR:-.}"
+      }
     }
   }
 }

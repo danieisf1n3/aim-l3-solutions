@@ -27,8 +27,10 @@ Chọn model và mức effort bằng `AIM_MODEL`, `AIM_EFFORT`. Mặc định l�
 | S05 | – | `.claude/skills/deploy-qa/`, `.claude/skills/PERMISSIONS.md` |
 | S06 | ● dùng skill trong `claude` | `.claude/skills/test-case-design/`, log có vòng sửa lỗi |
 | S07 | – | Link PR, `.claude/skills/CHANGELOG.md` |
-| T01 | `python -m tools_mcp.host` | `tools_mcp/host.py`, log lệnh |
-| T02, T03 | `python -m tools_mcp.client_check` | `tools_mcp/server.py`, `tools_mcp/THREAT_MODEL.md`, log lệnh |
+| T01 | `python -m tools_mcp.host` | `tools_mcp/host.py`, `results/t01_host.txt` |
+| T02, T03 | `python -m tools_mcp.client_check` | `tools_mcp/server.py`, `tools_mcp/THREAT_MODEL.md`, `results/t02_client_check.txt` |
+| DoD G3 mục 4 | ● `python -m tools_mcp.tool_choice_eval` | `tools_mcp/tool_choice_cases.json`, `results/tool_choice.md` |
+| DoD G3 mục 7 | `python -m tools_mcp.api_request`, thêm `--live` cần API key | `tools_mcp/api_request.py` |
 | A01, A02, A08 | `python -m agent.demo_ci` | `agent/loop.py`, `results/agent_trace.jsonl` |
 | A06 | `python -m pytest -q -k guard` | `.claude/hooks/guard.py`, `.claude/settings.json` |
 | M01–M03 | – | `multi_agent/` và ba branch |

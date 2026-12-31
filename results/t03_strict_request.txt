@@ -1,0 +1,89 @@
+REQUEST {
+  "model": "<đặt AIM_API_MODEL>",
+  "max_tokens": 2000,
+  "system": "Câu hỏi về trạng thái, người phụ trách hay nội dung issue thì gọi tool, không đoán. Câu hỏi không liên quan tới issue thì trả lời thẳng.",
+  "tools": [
+    {
+      "name": "get_issue",
+      "description": "Lấy trạng thái, tiêu đề và người phụ trách của MỘT issue khi đã biết mã. Chưa biết mã thì dùng search_issues.",
+      "strict": true,
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "issue_key"
+        ],
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "pattern": "^SHOP-[0-9]+$",
+            "description": "Mã issue, ví dụ SHOP-101"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_issues",
+      "description": "Tìm issue theo từ khoá trong mã, tiêu đề và trạng thái. Trả tối đa limit kết quả.",
+      "strict": true,
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2
+          },
+          "limit": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "add_comment",
+      "description": "Thêm một bình luận vào issue đã biết mã. Người dùng phải duyệt từng lần. Thử lại cùng một bình luận thì giữ nguyên idempotency_key.",
+      "strict": true,
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "issue_key",
+          "body",
+          "idempotency_key"
+        ],
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "pattern": "^SHOP-[0-9]+$",
+            "description": "Mã issue, ví dụ SHOP-101"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "idempotency_key": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "minLength": 4,
+            "maxLength": 64,
+            "description": "Khoá chống ghi trùng, ví dụ shop-101-note-1"
+          }
+        }
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "auto"
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "SHOP-101 và SHOP-102 đang ở trạng thái nào?"
+    }
+  ]
+}
