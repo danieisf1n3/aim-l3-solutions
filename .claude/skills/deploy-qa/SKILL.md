@@ -4,8 +4,8 @@ description: Deploys a tagged build to the qa or staging environment through a f
 license: MIT
 metadata:
   owner: yen-nhi
-  version: "1.0.0"
-allowed-tools: Bash(python3 *deploy.py * --dry-run)
+  version: "1.1.0"
+allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/deploy.py" * --dry-run)
 ---
 
 # Deploy to QA

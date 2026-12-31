@@ -4,7 +4,7 @@ Phân loại bug report vào đúng một nhãn, vì mỗi nhãn chuyển thẳn
 - functional: chức năng cho kết quả sai hoặc không chạy
 - performance: đúng nhưng chậm hoặc tốn tài nguyên
 - security: người không có quyền xem hoặc sửa được dữ liệu, hoặc lộ thông tin nhạy cảm
-- data: dữ liệu đã lưu bị mất, trùng hoặc lệch
+- data: dữ liệu đã lưu bị mất, trùng, lệch hoặc hỏng (ví dụ: sau đồng bộ, import, nâng cấp)
 - need_info: không đủ thông tin để chọn một nhãn trên
 Khi một báo cáo khớp nhiều nhãn, chọn theo thứ tự security, data, functional, performance, ui, vì team nhận trước phải là team xử lý rủi ro lớn nhất.
 Trả JSON {"label": ..., "reason": ...}, reason tối đa 20 từ.
@@ -22,6 +22,10 @@ Trả JSON {"label": ..., "reason": ...}, reason tối đa 20 từ.
 <example>
 <bug_report>Sau đợt đồng bộ đêm qua, 40 khách có hai bản ghi giống hệt nhau trong bảng customers.</bug_report>
 <output>{"label": "data", "reason": "Bản ghi khách hàng bị trùng sau đồng bộ."}</output>
+</example>
+<example>
+<bug_report>Bấm thanh toán một lần nhưng hệ thống trừ tiền hai lần, chỉ tạo một đơn.</bug_report>
+<output>{"label": "functional", "reason": "Thao tác thanh toán xử lý sai, trừ tiền hai lần thay vì một."}</output>
 </example>
 <example>
 <bug_report>App lỗi rồi, sửa gấp giúp em.</bug_report>
