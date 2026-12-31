@@ -11,7 +11,7 @@ All checkpoints ran on claude-sonnet-5-6 with effort low.
 | S03 | Baseline 17/21 vs skill 21/21 (chạy từ bản sao không có .claude/skills) + script review |
 | S04 | Precision 100%, Recall 100% on 24 prompts |
 | S05 | Quyền thu hẹp từ `Bash(python3 *)` về script cụ thể, cả 3 skills (v1.1.0) |
-| S06 | 2 lần chạy thật, cả hai validate đạt ngay; vòng sửa lỗi chưa được kích hoạt |
+| S06 | 1 lần chạy có vòng sửa lỗi (file lỗi đặt sẵn): exit 1 → sửa → VALID; các lần tạo mới đều đạt ngay |
 | S07 | PR deploy-qa v1.1.0: thu hẹp quyền + eval trước/sau trong results/s07/ |
 | T01 | Host validates name, schema, policy |
 | T02/T03 | MCP client-server: search, 404, deny all work |

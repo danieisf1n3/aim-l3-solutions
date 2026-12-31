@@ -64,6 +64,8 @@ Agent báo: "test-cases.json đã đạt: VALID: 5 cases, sau 2 lần validate."
 
 ---
 
-## Hai lần chạy tạo mới (không có lỗi)
+## Một lần chạy tạo mới (không có lỗi)
 
-Ngoài lần trên, đã chạy skill hai lần với yêu cầu tạo test case từ đầu (4 rule và 5 rule). Cả hai lần agent tạo đúng ngay lần đầu (validate exit 0 ở lần 1/3). Log gốc: `results/s06_run.jsonl`.
+Ngoài lần trên, đã chạy skill một lần với yêu cầu tạo test case từ đầu (5 rule, form nhập hàng). Agent tạo 54 cases, validate exit 0 ngay lần đầu (1/3 lần cho phép). Log gốc: `results/s06_run.jsonl`.
+
+Lần chạy 4 rule (giỏ hàng, giảm giá, trạng thái đơn, thanh toán) cũng đạt ngay nhưng không lưu được log gốc (chạy không có `--output-format stream-json`).
